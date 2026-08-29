@@ -1,0 +1,54 @@
+.right-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.info-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+}
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.card-title span {
+  color: #64748b;
+  font-size: 13px;
+}
+.large-progress {
+  width: 100%;
+  height: 8px;
+  background: #1e293b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.large-progress div {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+.percentage {
+  text-align: right;
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+.info-card textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  background: #0a0a0a;
+  color: #f1f5f9;
+  resize: vertical;
+  font-family: inherit;
+}
+.info-card textarea:focus {
+  border-color: #e8602e;
+}

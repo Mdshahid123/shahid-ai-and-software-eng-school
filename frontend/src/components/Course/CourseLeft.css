@@ -1,0 +1,133 @@
+/* ─── Left Column ─── */
+.course-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.course-section h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+  color: #f1f5f9;
+  border-left: 4px solid #e8602e;
+  padding-left: 1rem;
+}
+
+/* What You'll Learn */
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.learn-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  background: #1e293b;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+}
+.check-icon {
+  color: #e8602e;
+  font-size: 1rem;
+}
+
+/* Syllabus */
+.syllabus {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.module-wrapper {
+  background: #1e293b;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #2d3a4e;
+}
+.module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.module-header:hover {
+  background: #2d3a4e;
+}
+.module-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.module-number {
+  display: inline-block;
+  background: #e8602e;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 9999px;
+}
+.module-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+.lock-icon {
+  font-size: 0.8rem;
+}
+.toggle-icon {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.module-lectures {
+  border-top: 1px solid #2d3a4e;
+  padding: 0.5rem 0;
+}
+.lecture-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #2d3a4e;
+}
+.lecture-item:last-child {
+  border-bottom: none;
+}
+.lecture-item.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.lecture-duration {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* Requirements */
+.requirements-list {
+  list-style: none;
+  padding: 0;
+}
+.requirements-list li {
+  padding: 0.4rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+.requirements-list li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: #e8602e;
+  font-weight: 700;
+}
+
+.course-long-desc {
+  line-height: 1.7;
+  color: #94a3b8;
+}

@@ -1,0 +1,116 @@
+/* ─── Course Player ─── */
+.course-player {
+  background: #0a0a0a;
+  color: #f1f5f9;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── 3‑Column Grid ─── */
+.player-grid {
+  display: grid;
+  grid-template-columns: minmax(500px, 1.2fr) 380px 260px;
+  gap: 20px;
+  padding: 20px;
+  flex: 1;
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Left column */
+.player-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Middle column – sidebar */
+.player-sidebar {
+  /* will be taken care of by LectureSidebar */
+}
+
+/* Right column – info panel */
+.player-info {
+  /* will be taken care of by RightInfoPanel */
+}
+
+/* ─── Lecture Navigation ─── */
+.lecture-navigation {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  margin-top: 12px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lecture-navigation button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid #1e293b;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+.lecture-navigation button:hover {
+  background: #1e293b;
+  border-color: #334155;
+}
+.lecture-navigation .next {
+  background: #e8602e;
+  color: #fff;
+  border-color: #e8602e;
+}
+.lecture-navigation .next:hover {
+  background: #d9541f;
+  border-color: #d9541f;
+}
+.lecture-navigation span {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1400px) {
+  .player-grid {
+    grid-template-columns: minmax(400px, 1fr) 340px 220px;
+  }
+}
+@media (max-width: 1200px) {
+  .player-grid {
+    grid-template-columns: 1fr 340px;
+  }
+  .player-info {
+    grid-column: 2;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+  }
+  .player-info .info-card {
+    flex: 1;
+  }
+}
+@media (max-width: 850px) {
+  .player-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .player-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 550px) {
+  .player-info {
+    grid-template-columns: 1fr;
+  }
+  .lecture-navigation button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

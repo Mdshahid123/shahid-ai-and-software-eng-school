@@ -1,0 +1,680 @@
+/* =========================================
+   COURSE SIDEBAR
+========================================= */
+
+.course-sidebar {
+  width: 380px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #f7f8fa;
+
+  border-left: 1px solid #e5e7eb;
+
+  color: #172033;
+
+  overflow: hidden;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+/* =========================================
+   SIDEBAR HEADER
+========================================= */
+
+.sidebar-header {
+  flex-shrink: 0;
+
+  padding: 22px 20px 20px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e7e9ee;
+}
+
+.course-label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  color: #7c8496;
+}
+
+.course-heading h2 {
+  margin: 0;
+
+  font-size: 19px;
+
+  font-weight: 700;
+
+  line-height: 1.35;
+
+  color: #111827;
+}
+
+
+/* =========================================
+   OVERALL PROGRESS
+========================================= */
+
+.overall-progress {
+  margin-top: 20px;
+}
+
+.overall-progress-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+
+  font-size: 13px;
+
+  color: #687084;
+}
+
+.overall-progress-top strong {
+  color: #4f46e5;
+
+  font-size: 13px;
+}
+
+.overall-progress-track {
+  width: 100%;
+
+  height: 7px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #e7e9ef;
+}
+
+.overall-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #8b5cf6
+  );
+
+  transition: width 0.3s ease;
+}
+
+.progress-info {
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 11px;
+
+  color: #8a91a1;
+}
+
+
+/* =========================================
+   SCROLLABLE MODULE AREA
+========================================= */
+
+.modules-container {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow-y: auto;
+
+  padding: 16px 14px 30px;
+}
+
+
+/* Scrollbar */
+
+.modules-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modules-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modules-container::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+
+  border-radius: 10px;
+}
+
+.modules-container::-webkit-scrollbar-thumb:hover {
+  background: #aeb4c0;
+}
+
+
+/* =========================================
+   MODULE CARD
+========================================= */
+
+.module-card {
+  margin-bottom: 14px;
+
+  overflow: hidden;
+
+  border: 1px solid #e2e5eb;
+
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.module-card:hover {
+  border-color: #d7d9e2;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================
+   MODULE HEADER
+========================================= */
+
+.module-header {
+  display: flex;
+
+  gap: 12px;
+
+  padding: 15px 15px 11px;
+}
+
+
+/* Module Number */
+
+.module-number {
+  flex-shrink: 0;
+
+  width: 31px;
+  height: 31px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #eef2ff;
+
+  color: #4f46e5;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+
+/* Module info */
+
+.module-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.module-info h3 {
+  margin: 0;
+
+  font-size: 14px;
+
+  font-weight: 650;
+
+  line-height: 1.4;
+
+  color: #202637;
+}
+
+.module-meta {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 5px;
+
+  font-size: 11px;
+
+  color: #8a91a1;
+}
+
+.module-percentage {
+  font-weight: 600;
+
+  color: #6366f1;
+}
+
+
+/* =========================================
+   MODULE PROGRESS BAR
+========================================= */
+
+.module-progress {
+  padding: 0 15px 13px;
+}
+
+.module-progress-track {
+  width: 100%;
+
+  height: 4px;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+
+  background: #eceef3;
+}
+
+.module-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #6366f1;
+
+  transition: width 0.3s ease;
+}
+
+
+/* =========================================
+   LECTURE LIST
+========================================= */
+
+.lecture-list {
+  border-top: 1px solid #eef0f4;
+
+  padding: 5px 7px 7px;
+}
+
+
+/* =========================================
+   LECTURE ITEM
+========================================= */
+
+.lecture-item {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  min-height: 55px;
+
+  padding: 8px 9px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.lecture-item:hover {
+  background: #f5f6f9;
+}
+
+
+/* Active lecture */
+
+.lecture-item.active {
+  background: #eef2ff;
+}
+
+.lecture-item.active:hover {
+  background: #e9edff;
+}
+
+
+/* =========================================
+   CHECKBOX
+========================================= */
+
+.lecture-checkbox {
+  flex-shrink: 0;
+
+  width: 18px;
+  height: 18px;
+
+  padding: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid #c9ced9;
+
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.lecture-checkbox:hover {
+  border-color: #6366f1;
+}
+
+.lecture-checkbox.checked {
+  border-color: #6366f1;
+
+  background: #6366f1;
+}
+
+
+/* =========================================
+   PLAY ICON
+========================================= */
+
+.lecture-play {
+  flex-shrink: 0;
+
+  width: 25px;
+  height: 25px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 7px;
+
+  background: #f1f2f5;
+
+  color: #72798a;
+
+  font-size: 9px;
+}
+
+.lecture-item.active .lecture-play {
+  background: #6366f1;
+
+  color: white;
+}
+
+.playing-icon {
+  font-size: 9px;
+}
+
+
+/* =========================================
+   LECTURE CONTENT
+========================================= */
+
+.lecture-content {
+  min-width: 0;
+
+  flex: 1;
+}
+
+.lecture-title {
+  margin: 0;
+
+  overflow: hidden;
+
+  color: #3b4252;
+
+  font-size: 12.5px;
+
+  font-weight: 500;
+
+  line-height: 1.35;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.lecture-item.active .lecture-title {
+  color: #4338ca;
+
+  font-weight: 650;
+}
+
+.lecture-item.completed .lecture-title {
+  color: #747b8b;
+}
+
+.lecture-duration {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 10.5px;
+
+  color: #9aa0ad;
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark .course-sidebar {
+  background: #0f1117;
+
+  border-color: #252936;
+
+  color: #f3f4f6;
+}
+
+.dark .sidebar-header {
+  background: #151821;
+
+  border-color: #252936;
+}
+
+.dark .course-label {
+  color: #737b8d;
+}
+
+.dark .course-heading h2 {
+  color: #f3f4f6;
+}
+
+.dark .overall-progress-top {
+  color: #858da0;
+}
+
+.dark .overall-progress-top strong {
+  color: #818cf8;
+}
+
+.dark .overall-progress-track {
+  background: #292d38;
+}
+
+.dark .overall-progress-fill {
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #8b5cf6
+  );
+}
+
+.dark .progress-info {
+  color: #686f80;
+}
+
+
+/* Module */
+
+.dark .module-card {
+  background: #171a23;
+
+  border-color: #282d39;
+
+  box-shadow: none;
+}
+
+.dark .module-card:hover {
+  border-color: #363c4b;
+
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dark .module-number {
+  background: #25284a;
+
+  color: #8b8ff8;
+}
+
+.dark .module-info h3 {
+  color: #e7e9ee;
+}
+
+.dark .module-meta {
+  color: #737b8c;
+}
+
+.dark .module-percentage {
+  color: #818cf8;
+}
+
+
+/* Module progress */
+
+.dark .module-progress-track {
+  background: #292d38;
+}
+
+.dark .module-progress-fill {
+  background: #6366f1;
+}
+
+
+/* Lecture list */
+
+.dark .lecture-list {
+  border-color: #282d39;
+}
+
+.dark .lecture-item:hover {
+  background: #20242e;
+}
+
+.dark .lecture-item.active {
+  background: #242746;
+}
+
+.dark .lecture-item.active:hover {
+  background: #292c50;
+}
+
+.dark .lecture-checkbox {
+  border-color: #4a5060;
+}
+
+.dark .lecture-checkbox:hover {
+  border-color: #818cf8;
+}
+
+.dark .lecture-checkbox.checked {
+  border-color: #6366f1;
+
+  background: #6366f1;
+}
+
+.dark .lecture-play {
+  background: #252934;
+
+  color: #858c9c;
+}
+
+.dark .lecture-item.active .lecture-play {
+  background: #6366f1;
+
+  color: white;
+}
+
+.dark .lecture-title {
+  color: #c6cad4;
+}
+
+.dark .lecture-item.active .lecture-title {
+  color: #a5b4fc;
+}
+
+.dark .lecture-item.completed .lecture-title {
+  color: #737a89;
+}
+
+.dark .lecture-duration {
+  color: #696f7e;
+}
+
+
+/* Dark scrollbar */
+
+.dark .modules-container::-webkit-scrollbar-thumb {
+  background: #343947;
+}
+
+.dark .modules-container::-webkit-scrollbar-thumb:hover {
+  background: #454b5b;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .course-sidebar {
+    width: 330px;
+  }
+}
+
+@media (max-width: 700px) {
+  .course-sidebar {
+    width: 100%;
+
+    height: auto;
+
+    max-height: 70vh;
+  }
+}

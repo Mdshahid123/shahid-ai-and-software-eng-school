@@ -1,0 +1,57 @@
+.lecture-info {
+  padding: 1rem 1.5rem;
+  background: #0f172a;
+  border-top: 1px solid #1e293b;
+  flex-shrink: 0;
+}
+
+.lecture-info-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 0.3rem;
+}
+
+.lecture-info-desc {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+
+.lecture-info-learn h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e8602e;
+  margin-bottom: 0.3rem;
+}
+
+.lecture-info-learn ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.lecture-info-learn li {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* ─── Light Mode ─── */
+body:not(.dark-mode) .lecture-info {
+  background: #ffffff;
+  border-top-color: #e2e8f0;
+}
+body:not(.dark-mode) .lecture-info-title {
+  color: #0f172a;
+}
+body:not(.dark-mode) .lecture-info-desc {
+  color: #475569;
+}
+body:not(.dark-mode) .lecture-info-learn li {
+  color: #1e293b;
+}
