@@ -40,6 +40,7 @@ const NavBar = () => {
         <ul className="nav-links">
           <li><Link to="/">Home</Link></li>
           <li><Link to="/course">Courses</Link></li>
+          <li><Link to="/CoursePlayers">CoursePlayer</Link></li>
           <li><Link to="/blog">Blog</Link></li>
           <li><Link to="/contact">Contact</Link></li>
         </ul>
