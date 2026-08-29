@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./CoursePlayers.css";
+import NavBar from "../components/Home/NavBar";
 
 /* ============================================================
    COURSE DATA
@@ -629,21 +630,12 @@ export default function CoursePlayer() {
           MINIMAL TOP HEADER
       ====================================================== */}
 
-      <header className="sb-top-header">
+      <NavBar></NavBar>
 
-        <div className="sb-brand">
-          <div className="brand-logo">◆</div>
-          <span>Skill<span>Bridge</span></span>
-        </div>
+      {/* <header className="sb-top-header">
 
+      
         <div className="sb-header-right">
-
-          <button className="nav-icon" title="Search">⌕</button>
-
-          <button className="nav-icon notification" title="Notifications">
-            ♧
-            <i>3</i>
-          </button>
 
           <div className="profile">
             <div className="profile-avatar">MS</div>
@@ -661,7 +653,7 @@ export default function CoursePlayer() {
 
         </div>
 
-      </header>
+      </header> */}
 
       {/* ======================================================
           PAGE

@@ -56,8 +56,8 @@ body {
 ============================================================ */
 
 .skillbridge-player[data-theme="dark"] {
-  --bg: #080f1c;
-  --bg:#0a0a0a;
+  --bg:#0f172a;
+  --bg:#0f172a;
   --card: #0f172a;
   --card-soft: #121e31;
   --text: #f8fafc;

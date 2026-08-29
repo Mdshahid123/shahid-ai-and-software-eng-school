@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Course.css';
 import NavBar from '../components/Home/NavBar';
+import { FaBookReader } from "react-icons/fa";
+import { VscAccount } from "react-icons/vsc";
+import { FaFolderPlus } from "react-icons/fa";
+import { AiFillSafetyCertificate } from "react-icons/ai"
+import { IoIosLock } from "react-icons/io";
+import { IoIosStar } from "react-icons/io";
 
 // ─── Mock Course Data ───
 const mockCourse = {
@@ -124,22 +130,21 @@ const Course = () => {
             <h1 className="course-title">{course.courseName}</h1>
             <p className="course-description">{course.courseDescription}</p>
             <div className="course-meta">
-              <span>⭐ 4.9 (2.5k ratings)</span>
-              <span>👨‍🏫 {course.instructor.name}</span>
-              <span>📚 {course.syllabus.reduce((acc, m) => acc + m.lectures.length, 0)} lectures</span>
+              <span><IoIosStar /> 4.9 (2.5k ratings)</span>
+              <span><VscAccount /> {course.instructor.name}</span>
+              <span><FaBookReader /> {course.syllabus.reduce((acc, m) => acc + m.lectures.length, 0)} lectures</span>
             </div>
             <button className="btn btn-primary btn-large" onClick={handleEnroll}>
               Enroll Now – ₹{course.price}
             </button>
           </div>
           <div className="course-hero-image">
-            <img src={course.image} alt={course.courseName} />
+            <img  src="https://skillbridgetech.in/uploads/images/instructorImage-1779512463885-182335873.png" alt={course.courseName} />
           </div>
         </div>
       </section>
 
       {/* ─── Main Content ─── */}
-      <div className="container course-main">
         <div className="course-grid">
 
           
@@ -229,20 +234,20 @@ const Course = () => {
               </div>
               <ul className="pricing-features">
                 <li>📹 {course.syllabus.reduce((acc, m) => acc + m.lectures.length, 0)} lectures</li>
-                <li>📁 Downloadable resources</li>
-                <li>📜 Certificate of Completion</li>
-                <li>🔒 Lifetime access</li>
+                <li><FaFolderPlus /> Downloadable resources</li>
+                <li><AiFillSafetyCertificate /> Certificate of Completion</li>
+                <li><IoIosLock /> Lifetime access</li>
               </ul>
               <button className="btn btn-primary btn-block" onClick={handleEnroll}>
                 Enroll Now
               </button>
-              <p className="pricing-guarantee">✅ 7-day money-back guarantee</p>
+             
             </div>
           </div>
 
 
         </div>
-      </div>
+  
 
       {/* ─── Payment Modal ─── */}
       {showPayment && (
