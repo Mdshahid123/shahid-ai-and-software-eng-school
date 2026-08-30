@@ -124,6 +124,75 @@
   flex-shrink: 0;
 }
 
+/* ─── Profile Dropdown ─── */
+.profile-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 10px 4px 6px;
+  border-radius: 9999px;
+  transition: background 0.2s;
+}
+
+.profile-dropdown:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.profile-icon {
+  color: #f1f5f9;
+  font-size: 30px;
+}
+
+.profile-name {
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.profile-arrow {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* ─── Theme Toggle Button ─── */
+.theme-toggle-btn {
+  width: 40px;
+  height: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f1f5f9;
+  border-radius:20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 18px;
+  padding: 0;
+  flex-shrink: 0;
+  backdrop-filter: blur(4px);
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.theme-icon {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle-btn:hover .theme-icon {
+  transform: rotate(30deg);
+}
+
 /* ─── Buttons ─── */
 .btn {
   padding: 0.4rem 1.2rem;
@@ -149,8 +218,8 @@
 }
 .btn-outline:hover {
   background: #1e293b;
-  border-radius: 0; /* square */
-  color: #d9541f; /* <-- login text turns #d9541f on hover */
+  border-radius: 0;
+  color: #d9541f;
 }
 
 /* Signup (primary) */
@@ -162,13 +231,13 @@
 .btn-primary:hover {
   background: #d9541f;
   border-color: #d9541f;
-  border-radius: 0; /* square */
+  border-radius: 0;
   transform: scale(1.02);
   box-shadow: 0 4px 16px rgba(232, 96, 46, 0.3);
-  color: #d9541f; /* <-- signup text turns #d9541f on hover */
+  color: #d9541f;
 }
 
-/* ─── Dark Toggle ─── */
+/* ─── Dark Toggle (deprecated - keep for compatibility) ─── */
 .dark-toggle-btn {
   background: transparent;
   border: none;
@@ -183,7 +252,7 @@
   transform: scale(1.1);
 }
 
-/* ─── Hamburger (Desktop hidden) ─── */
+/* ─── Hamburger ─── */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -242,7 +311,6 @@
   padding: 0.6rem;
   border-radius: 0.25rem;
 }
-/* Apply same hover to mobile buttons */
 .mobile-actions .btn-outline:hover {
   background: #1e293b;
   border-radius: 0;
@@ -287,6 +355,21 @@
   .brand-line2 {
     font-size: 0.5rem;
   }
+  
+  .profile-name {
+    display: none;
+  }
+  .profile-arrow {
+    display: none;
+  }
+  .theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .theme-icon {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -305,10 +388,17 @@
   .brand-line2 {
     font-size: 0.45rem;
   }
+  .theme-toggle-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .theme-icon {
+    font-size: 14px;
+  }
 }
 
 /* ─── Light Mode Overrides ─── */
-/* (We keep the same structure but without variables) */
 body:not(.dark-mode) .navbar {
   background: #ffffff;
   border-bottom-color: #e2e8f0;
@@ -326,6 +416,30 @@ body:not(.dark-mode) .navbar-divider {
 body:not(.dark-mode) .brand-line1 {
   color: #0f172a;
 }
+
+body:not(.dark-mode) .profile-icon {
+  color: #0f172a;
+}
+body:not(.dark-mode) .profile-name {
+  color: #0f172a;
+}
+body:not(.dark-mode) .profile-arrow {
+  color: #64748b;
+}
+body:not(.dark-mode) .profile-dropdown:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body:not(.dark-mode) .theme-toggle-btn {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+}
+body:not(.dark-mode) .theme-toggle-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
 body:not(.dark-mode) .btn {
   color: #0f172a;
 }

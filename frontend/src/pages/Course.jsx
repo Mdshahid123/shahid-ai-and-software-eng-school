@@ -119,7 +119,7 @@ const Course = () => {
 
     <>
 
-    <NavBar></NavBar>
+    {/* <NavBar></NavBar> */}
     <div className="course-landing">
       {/* ─── Hero ─── */}
       <section className="course-hero">

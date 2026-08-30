@@ -8,7 +8,7 @@ const Hero = () => {
       <div className="hero-grid-bg"></div> {/* ← grid animation layer */}
       <div className="container hero-container">
         <div className="hero-content">
-          <div className="hero-badge">Welcome to Shahid AI</div>
+          
           <h1 className="hero-title">
             Learn <span className="highlight">AI & Software</span> Engineering
           </h1>

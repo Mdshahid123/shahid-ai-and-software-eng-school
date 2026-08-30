@@ -4,21 +4,27 @@ import Course from "./pages/Course"
 import CoursePlayer from './pages/CoursePlayer';
 import CoursePlayers from './pages/CoursePlayers';
 import CourseSidebar from './components/CoursePlayer/LectureSidebar';
+import { ThemeProvider } from './context/ThemeContext';
+import NavBar from './components/Home/NavBar';
 
 function App() {
   return (
 
 
     <BrowserRouter>
-      <Routes>
+
+      <ThemeProvider>
+        <NavBar />
+        <Routes>
+       
         <Route path="/" element={<Home />} />
         <Route path="/course" element={<Course />} />
         <Route path="/coursePlayer" element={<CoursePlayer />} />
         <Route path="/CoursePlayers" element={<CoursePlayers />} />
         <Route path="/CourseSidebar" element={<CourseSidebar />} />
       
-      </Routes>
-    
+        </Routes>
+      </ThemeProvider>
     </BrowserRouter>
     
     

@@ -1,3 +1,4 @@
+import { useTheme } from '../context/ThemeContext';
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./CoursePlayers.css";
 import NavBar from "../components/Home/NavBar";
@@ -188,14 +189,10 @@ export default function CoursePlayer() {
      THEME
   ========================================================== */
 
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem("skillbridge-theme");
-    return savedTheme || "light";
-  });
 
-  useEffect(() => {
-    localStorage.setItem("skillbridge-theme", theme);
-  }, [theme]);
+// Inside component:
+const { isDark } = useTheme();
+const theme = isDark ? "dark" : "light";
 
   /* ==========================================================
      VIDEO STATE
@@ -626,34 +623,6 @@ export default function CoursePlayer() {
   return (
     <div className="skillbridge-player" data-theme={theme}>
 
-      {/* ======================================================
-          MINIMAL TOP HEADER
-      ====================================================== */}
-
-      <NavBar></NavBar>
-
-      {/* <header className="sb-top-header">
-
-      
-        <div className="sb-header-right">
-
-          <div className="profile">
-            <div className="profile-avatar">MS</div>
-            <strong>Md Shahid</strong>
-            <span>⌄</span>
-          </div>
-
-          <button
-            className="theme-button"
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            title="Toggle theme"
-          >
-            {theme === "light" ? "☾" : "☀"}
-          </button>
-
-        </div>
-
-      </header> */}
 
       {/* ======================================================
           PAGE
@@ -668,7 +637,7 @@ export default function CoursePlayer() {
         <main className="sb-main">
 
           {/* ==================================================
-              BREADCRUMB (now inside left column, above video)
+              BREADCRUMB (inside left column, above video)
           ================================================== */}
 
           <div className="breadcrumb-bar">
@@ -686,26 +655,18 @@ export default function CoursePlayer() {
           <div className="video-player-container" ref={playerRef}>
 
             {/* VIDEO SCREEN */}
-            <div  className="video-screen">
-
-              {/* <video
-                ref={videoRef}
-                className="sb-video"
-                src={currentLesson.qualities?.[quality] || currentLesson.video}
-                preload="metadata"
-                playsInline
-              >
-                {currentLesson.caption && (
-                  <track
-                    kind="subtitles"
-                    src={currentLesson.caption}
-                    srcLang="en"
-                    label="English"
-                  />
-                )}
-              </video> */}
-              
-              <iframe style={{objectFit:"cover" ,aspectRatio:'16 / 9'}} width="100%" height="315px" src="https://www.youtube.com/embed/EVW4nj1jCy0?si=-EyIMTK5MJBrpa1a" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div className="video-screen">
+              <iframe 
+                style={{ objectFit: "cover", aspectRatio: '16 / 9' }} 
+                width="100%" 
+                height="315px" 
+                src="https://www.youtube.com/embed/EVW4nj1jCy0?si=-EyIMTK5MJBrpa1a" 
+                title="YouTube video player" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerPolicy="strict-origin-when-cross-origin" 
+                allowFullScreen
+              />
             </div>
 
             {/* VIDEO CONTROLS */}
@@ -880,7 +841,7 @@ export default function CoursePlayer() {
           </div>
 
           {/* ==================================================
-              LOWER CONTENT (Tabs + AI Panel)
+              LOWER CONTENT (Tabs - AI Chat inside AI tab)
           ================================================== */}
 
           <div className="lower-content">
@@ -984,12 +945,37 @@ export default function CoursePlayer() {
                 </div>
               )}
 
-              {/* AI TAB */}
+              {/* ─── AI TAB ─── */}
               {activeTab === "ai" && (
-                <div className="tab-body">
-                  <h2>AI Teaching Assistant</h2>
-                  <p>Ask questions about the current lecture.</p>
-                  <div className="ai-tab-input">
+                <div className="tab-body ai-tab-full">
+                  <div className="ai-header-inline">
+                    <div className="ai-heading">
+                      <div className="ai-logo">✦</div>
+                      <strong>AI Teaching Assistant</strong>
+                    </div>
+                    <p className="ai-subtitle">Ask questions about the current lecture</p>
+                  </div>
+
+                  <div className="chat-area-inline">
+                    {messages.map((message, index) => (
+                      <div
+                        key={index}
+                        className={
+                          message.type === "user"
+                            ? "chat-message user-chat"
+                            : "chat-message ai-chat"
+                        }
+                      >
+                        <p>{message.text}</p>
+                        <small>
+                          {message.time}
+                          {message.type === "user" && <span> ✓✓</span>}
+                        </small>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="ai-input-inline">
                     <input
                       value={question}
                       onChange={(event) => setQuestion(event.target.value)}
@@ -1007,58 +993,12 @@ export default function CoursePlayer() {
 
             </section>
 
-            {/* ─── AI ASSISTANT PANEL ─── */}
-            <section className="ai-panel">
-
-              <div className="ai-header">
-                <div className="ai-heading">
-                  <div className="ai-logo">✦</div>
-                  <strong>AI Assistant</strong>
-                </div>
-                <div className="ai-actions">↻ ⋮</div>
-              </div>
-
-              <div className="chat-area">
-                {messages.map((message, index) => (
-                  <div
-                    key={index}
-                    className={
-                      message.type === "user"
-                        ? "chat-message user-chat"
-                        : "chat-message ai-chat"
-                    }
-                  >
-                    <p>{message.text}</p>
-                    <small>
-                      {message.time}
-                      {message.type === "user" && <span> ✓✓</span>}
-                    </small>
-                  </div>
-                ))}
-              </div>
-
-              <div className="ai-input">
-                <input
-                  value={question}
-                  onChange={(event) => setQuestion(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      sendQuestion();
-                    }
-                  }}
-                  placeholder="Ask anything about this lecture..."
-                />
-                <button onClick={sendQuestion}>➤</button>
-              </div>
-
-            </section>
-
           </div>
 
         </main>
 
         {/* ====================================================
-            RIGHT SIDEBAR (REDESIGNED, SCROLLABLE, THEMED)
+            RIGHT SIDEBAR (SCROLLABLE)
         ==================================================== */}
 
         <aside className="course-sidebar">
@@ -1131,19 +1071,31 @@ export default function CoursePlayer() {
                               key={lesson.id}
                               className={`lesson-item ${active ? 'active' : ''}`}
                             >
+                              {/* ─── PLAY BUTTON ─── */}
                               <button
-                                className={`lesson-status ${completed ? 'done' : ''} ${active ? 'playing' : ''}`}
-                                onClick={() => toggleComplete(lesson.id)}
-                                title={completed ? 'Mark incomplete' : 'Mark complete'}
+                                className="play-btn"
+                                onClick={() => setCurrentLessonId(lesson.id)}
+                                title="Play this lecture"
                               >
-                                {completed ? '✓' : active ? '▶' : ''}
+                                ▶
                               </button>
+
+                              {/* ─── LESSON NAME ─── */}
                               <button
                                 className="lesson-link"
                                 onClick={() => setCurrentLessonId(lesson.id)}
                               >
                                 <span className="lesson-title">{lesson.title}</span>
                                 <span className="lesson-duration">{lesson.duration}</span>
+                              </button>
+
+                              {/* ─── CHECKBOX ─── */}
+                              <button
+                                className={`checkbox-btn ${completed ? 'done' : ''}`}
+                                onClick={() => toggleComplete(lesson.id)}
+                                title={completed ? 'Mark incomplete' : 'Mark complete'}
+                              >
+                                {completed ? '✓' : ''}
                               </button>
                             </div>
                           );
